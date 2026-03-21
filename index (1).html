@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>80 Nasalya — Монгол Эрчүүдийн Урт Наслалт</title>
+<style>
+@font-face{font-family:'TT Fors';src:url('https://fonts.typetype.com/tt-fors/TT-Fors-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'TT Fors';src:url('https://fonts.typetype.com/tt-fors/TT-Fors-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'TT Fors';src:url('https://fonts.typetype.com/tt-fors/TT-Fors-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'TT Fors';src:url('https://fonts.typetype.com/tt-fors/TT-Fors-DemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'TT Fors';src:url('https://fonts.typetype.com/tt-fors/TT-Fors-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'TT Fors';src:url('https://fonts.typetype.com/tt-fors/TT-Fors-ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'TT Fors';src:url('https://fonts.typetype.com/tt-fors/TT-Fors-Black.woff2') format('woff2');font-weight:900;font-display:swap}
+
+:root{
+  --T:#1a9e8f; --TL:#2bc4b0; --TD:#0d6b60; --TB:#e8f5f3; --TB2:#dff0ed;
+  --rust:#c0441c; --amber:#e07b2a;
+  --dk:#0a1210; --dk2:#141f1c; --dk3:#1c2e28;
+  --lt:#f2f6f5; --lt2:#e8f2ef;
+  --tx:#18231f; --mu:#607a76; --br:#dde8e5; --brT:rgba(26,158,143,.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'TT Fors',-apple-system,sans-serif;font-weight:300;color:var(--tx);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;width:100%;z-index:300;display:flex;align-items:center;justify-content:space-between;padding:0 56px;height:64px;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--brT);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.nav-logo{font-weight:900;font-size:1.2rem;color:var(--dk);letter-spacing:-.04em;text-decoration:none;display:flex;align-items:baseline;gap:1px}
+.nav-logo .n80{color:var(--T)}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-size:.83rem;font-weight:400;color:var(--mu);text-decoration:none;transition:color .2s;letter-spacing:.01em}
+.nav-links a:hover,.nav-links a.active{color:var(--dk);font-weight:500}
+.nav-cta{background:var(--T);color:#fff;border:none;padding:10px 24px;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;letter-spacing:.02em}
+.nav-cta:hover{background:var(--TD)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--dk)}
+
+/* Layered atmospheric background */
+.hero-atm{position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 80%, rgba(26,158,143,.14) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 20% 50%, rgba(11,90,78,.2) 0%, transparent 50%),
+    linear-gradient(170deg,#080e0c 0%,#0c1c17 30%,#0f2620 55%,#091510 100%)}
+
+/* Horizontal scan lines for depth */
+.hero-atm::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(26,158,143,.012) 3px,rgba(26,158,143,.012) 4px)}
+
+/* Right-side topographic contour art */
+.hero-topo{position:absolute;right:0;top:0;bottom:0;width:46%;z-index:1;overflow:hidden}
+.hero-topo svg{width:100%;height:100%;opacity:.6}
+
+/* Giant "80" watermark */
+.hero-80{position:absolute;right:-3%;bottom:-8%;font-size:58vw;font-weight:900;line-height:.82;color:rgba(26,158,143,.045);pointer-events:none;user-select:none;z-index:1;letter-spacing:-.06em}
+
+.hero-badge{position:absolute;top:92px;left:56px;z-index:4;display:inline-flex;align-items:center;gap:10px;background:rgba(26,158,143,.1);border:1px solid rgba(26,158,143,.3);color:var(--TL);font-size:.67rem;letter-spacing:.24em;text-transform:uppercase;padding:7px 16px;animation:fu .6s ease both}
+.live-dot{width:5px;height:5px;background:var(--TL);border-radius:50%;animation:ping 2.2s infinite}
+@keyframes ping{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(43,196,176,.5)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(43,196,176,0)}}
+
+.hero-body{position:relative;z-index:4;padding:140px 56px 80px;max-width:840px}
+.hero h1{font-size:clamp(3.8rem,7.5vw,7rem);font-weight:900;color:#fff;line-height:.9;letter-spacing:-.05em;margin-bottom:32px}
+.hero h1 .line2{display:block;color:var(--TL)}
+.hero h1 .ghost{-webkit-text-stroke:1.5px rgba(43,196,176,.35);color:transparent}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.58);line-height:1.78;max-width:490px;margin-bottom:48px;font-weight:300}
+.hero-actions{display:flex;gap:16px;align-items:center}
+.btn-primary{background:var(--T);color:#fff;padding:16px 38px;font-weight:700;font-size:.88rem;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s;letter-spacing:.03em}
+.btn-primary:hover{background:var(--TL);transform:translateY(-2px);box-shadow:0 12px 32px rgba(26,158,143,.3)}
+.btn-ghost{color:rgba(255,255,255,.5);font-size:.88rem;text-decoration:none;display:flex;align-items:center;gap:10px;transition:color .2s}
+.btn-ghost:hover{color:#fff}
+.btn-ghost .circ{width:36px;height:36px;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:.9rem}
+.btn-ghost:hover .circ{border-color:var(--TL);color:var(--TL)}
+
+/* Stats strip */
+.hero-strip{display:grid;grid-template-columns:repeat(3,1fr);position:relative;z-index:4;border-top:1px solid rgba(26,158,143,.18)}
+.hs{padding:32px 44px;border-right:1px solid rgba(255,255,255,.04);background:rgba(0,0,0,.4);backdrop-filter:blur(12px);transition:background .3s;cursor:default}
+.hs:hover{background:rgba(26,158,143,.07)}
+.hs:last-child{border-right:none}
+.hs-n{font-size:2.8rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-.05em}
+.hs-n b{color:var(--TL);font-weight:900}
+.hs-l{font-size:.77rem;color:rgba(255,255,255,.42);margin-top:8px;line-height:1.4}
+.hs-s{font-size:.66rem;color:rgba(43,196,176,.7);margin-top:5px}
+
+/* hero animations */
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.h-a1{animation:fu .7s .1s ease both}
+.h-a2{animation:fu .7s .2s ease both}
+.h-a3{animation:fu .7s .32s ease both}
+.h-a4{animation:fu .7s .48s ease both}
+
+/* ── WHAT IS ── */
+.what{padding:112px 56px;display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center;background:#fff}
+
+/* Illustrated panel */
+.what-panel{position:relative;height:500px;overflow:hidden}
+.wp-bg{position:absolute;inset:0;background:linear-gradient(145deg,#b6ddd8 0%,#89c4bc 40%,#5da8a0 100%)}
+
+/* Steppe hills illustration via CSS */
+.wp-hills{position:absolute;bottom:0;left:0;right:0;height:55%}
+.wp-hills::before{content:'';position:absolute;bottom:0;left:-10%;right:-10%;height:100%;
+  background:rgba(78,160,152,.4);
+  clip-path:polygon(0 60%,15% 30%,30% 50%,45% 20%,60% 45%,75% 15%,90% 38%,100% 20%,100% 100%,0 100%)}
+.wp-hills::after{content:'';position:absolute;bottom:0;left:-10%;right:-10%;height:70%;
+  background:rgba(45,130,122,.55);
+  clip-path:polygon(0 50%,20% 25%,38% 42%,55% 10%,70% 35%,85% 18%,100% 30%,100% 100%,0 100%)}
+
+/* Sun arc */
+.wp-sun{position:absolute;top:40px;right:60px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(224,123,42,.6) 0%,rgba(224,123,42,.1) 60%,transparent 75%);box-shadow:0 0 40px rgba(224,123,42,.3)}
+
+/* Grid overlay */
+.wp-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:48px 48px}
+
+/* Floating data cards */
+.wp-card{position:absolute;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.15);padding:18px 22px;min-width:140px}
+.wp-c1{top:36px;left:36px}
+.wp-c2{top:36px;right:36px}
+.wp-c3{bottom:110px;left:50%;transform:translateX(-50%)}
+.wpc-n{font-size:2.2rem;font-weight:900;color:var(--T);letter-spacing:-.05em;line-height:1}
+.wpc-l{font-size:.7rem;color:var(--mu);margin-top:5px;letter-spacing:.03em}
+.wpc-d{font-size:.68rem;color:rgba(26,158,143,.7);font-weight:600;margin-top:2px}
+
+/* Quote bar */
+.wp-quote{position:absolute;bottom:0;left:0;right:0;background:var(--dk);padding:24px 32px;border-left:3px solid var(--T);display:flex;align-items:flex-start;gap:14px}
+.wp-q-mark{font-size:2rem;color:var(--T);line-height:.8;font-weight:900;flex-shrink:0;margin-top:-4px}
+.wp-q-text{font-style:italic;font-size:.87rem;color:rgba(255,255,255,.75);line-height:1.6}
+.wp-q-text strong{color:var(--TL);font-style:normal}
+
+.what-body .eyebrow{font-size:.67rem;letter-spacing:.24em;text-transform:uppercase;color:var(--T);margin-bottom:14px;font-weight:600}
+.what-body h2{font-size:clamp(2.3rem,3.5vw,3.1rem);font-weight:900;line-height:1.02;letter-spacing:-.04em;margin-bottom:22px;color:var(--dk)}
+.what-body h2 em{font-style:normal;color:var(--T)}
+.what-body p{font-size:.94rem;color:var(--mu);line-height:1.82;margin-bottom:44px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{padding:20px;border:1px solid var(--br);background:var(--lt);transition:all .3s;position:relative;overflow:hidden}
+.feat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--T),var(--TL));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.feat:hover{border-color:var(--T);background:var(--TB);transform:translateY(-2px)}
+.feat:hover::after{transform:scaleX(1)}
+.feat-icon{width:36px;height:36px;background:var(--TB2);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.feat-icon svg{width:18px;height:18px;stroke:var(--T);fill:none;stroke-width:1.8}
+.feat-t{font-size:.84rem;font-weight:700;color:var(--dk);margin-bottom:4px}
+.feat-d{font-size:.76rem;color:var(--mu);line-height:1.55}
+
+/* ── PILLARS ── */
+.pillars{padding:112px 56px;background:var(--lt)}
+.sec-hd{margin-bottom:64px}
+.sec-hd .eyebrow{font-size:.67rem;letter-spacing:.24em;text-transform:uppercase;color:var(--T);margin-bottom:12px;font-weight:600}
+.sec-hd h2{font-size:clamp(2rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-.04em;color:var(--dk);margin-bottom:14px;line-height:1.06}
+.sec-hd h2 em{font-style:italic;color:var(--T)}
+.sec-hd p{font-size:.92rem;color:var(--mu);max-width:520px;line-height:1.78}
+
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--br)}
+.pillar{background:#fff;padding:36px 28px;transition:background .3s;position:relative;overflow:hidden;cursor:default}
+.pillar::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--T),var(--TL));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.pillar:hover::before{transform:scaleX(1)}
+.pillar:hover{background:var(--TB)}
+.p-n{font-size:5rem;font-weight:900;color:rgba(26,158,143,.08);line-height:1;margin-bottom:20px;letter-spacing:-.06em;transition:color .3s}
+.pillar:hover .p-n{color:rgba(26,158,143,.16)}
+.p-title{font-size:.95rem;font-weight:700;color:var(--dk);margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--br)}
+.p-items{display:flex;flex-direction:column;gap:0}
+.p-item{font-size:.77rem;color:var(--mu);padding:7px 0;display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid rgba(0,0,0,.035);line-height:1.4}
+.p-item:last-child{border-bottom:none}
+.p-dot{width:3px;height:3px;background:var(--T);border-radius:50%;flex-shrink:0;margin-top:5px}
+
+/* ── RESOURCE HUB ── */
+.resources{padding:112px 56px;background:#fff}
+
+.res-masthead{display:grid;grid-template-columns:1fr 310px;gap:60px;align-items:start;
+  background:linear-gradient(135deg,var(--lt2) 0%,#f5fbf9 100%);
+  border:1px solid var(--br);padding:64px;margin-bottom:52px}
+.res-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(26,158,143,.09);border:1px solid rgba(26,158,143,.25);color:var(--T);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;padding:5px 13px;margin-bottom:24px;font-weight:600}
+.res-masthead h2{font-size:clamp(2.5rem,4.5vw,4rem);font-weight:900;letter-spacing:-.05em;color:var(--dk);line-height:.94}
+.res-masthead h2 em{font-style:italic;color:var(--T)}
+.res-masthead p{font-size:.92rem;color:var(--mu);max-width:460px;line-height:1.8;margin-top:18px}
+.search-wrap{display:flex;margin-top:36px;max-width:480px}
+.search-wrap input{flex:1;padding:14px 18px;border:1px solid #c8d8d5;border-right:none;font-family:inherit;font-size:.87rem;outline:none;color:var(--tx);background:#fff;transition:border-color .2s}
+.search-wrap input:focus{border-color:var(--T)}
+.search-wrap input::placeholder{color:var(--mu);opacity:.7}
+.search-wrap button{background:var(--T);color:#fff;border:none;padding:14px 24px;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap;transition:background .2s}
+.search-wrap button:hover{background:var(--TD)}
+
+/* Urgent card */
+.urg-card{background:#fff;border:1px solid var(--br);padding:28px;position:relative;overflow:hidden}
+.urg-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--T)}
+.urg-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(26,158,143,.09);color:var(--T);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 11px;margin-bottom:16px;font-weight:700}
+.urg-pip{width:6px;height:6px;background:var(--T);border-radius:50%;animation:ping 2s infinite}
+.urg-card h4{font-size:.92rem;font-weight:700;margin-bottom:8px;color:var(--dk)}
+.urg-card p{font-size:.79rem;color:var(--mu);line-height:1.65;margin-bottom:20px}
+.urg-tel{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--T);color:#fff;padding:12px;font-size:.83rem;font-weight:700;cursor:pointer;border:none;font-family:inherit;width:100%;transition:background .2s;text-decoration:none}
+.urg-tel:hover{background:var(--TD)}
+.urg-tel svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:44px}
+.tab{padding:8px 18px;border:1px solid var(--br);background:#fff;font-size:.79rem;cursor:pointer;transition:all .2s;font-family:inherit;color:var(--mu)}
+.tab.on,.tab:hover{background:var(--T);color:#fff;border-color:var(--T);font-weight:600}
+
+.res-body{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.res-left{display:flex;flex-direction:column;gap:18px}
+
+/* Featured article card */
+.feat-art{position:relative;overflow:hidden;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;padding:36px}
+.fa-bg{position:absolute;inset:0;background:linear-gradient(155deg,#081a12 0%,#0f2d1e 50%,#0a1d14 100%)}
+.fa-art{position:absolute;inset:0;overflow:hidden}
+/* Mountain silhouette art */
+.fa-art::before{content:'';position:absolute;bottom:0;left:0;right:0;height:60%;
+  background:rgba(13,40,28,.8);
+  clip-path:polygon(0 80%,8% 55%,18% 70%,28% 35%,40% 60%,52% 25%,62% 48%,72% 20%,82% 42%,90% 28%,100% 38%,100% 100%,0 100%)}
+.fa-art::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 50%,transparent 100%)}
+/* Northern lights effect */
+.fa-glow{position:absolute;top:0;left:0;right:0;height:50%;
+  background:radial-gradient(ellipse 70% 80% at 30% 0%,rgba(26,158,143,.18) 0%,transparent 60%),
+             radial-gradient(ellipse 50% 60% at 80% 20%,rgba(43,196,176,.08) 0%,transparent 50%)}
+.fa-tag{position:absolute;top:28px;left:28px;z-index:3;background:var(--amber);color:#fff;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;font-weight:700}
+.feat-art h3{font-size:1.45rem;font-weight:800;color:#fff;position:relative;z-index:3;margin-bottom:12px;line-height:1.22;letter-spacing:-.02em}
+.feat-art p{font-size:.81rem;color:rgba(255,255,255,.62);position:relative;z-index:3;line-height:1.65}
+.fa-meta{font-size:.72rem;color:rgba(255,255,255,.38);margin-top:14px;position:relative;z-index:3;display:flex;gap:14px;align-items:center}
+.fa-dot{width:3px;height:3px;background:rgba(255,255,255,.25);border-radius:50%}
+
+.art-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.art-card{border:1px solid var(--br);padding:22px;transition:all .3s;cursor:pointer;background:#fff;position:relative;overflow:hidden}
+.art-card:hover{border-color:var(--T);transform:translateY(-3px);box-shadow:0 10px 28px rgba(26,158,143,.1)}
+.ac-icon{width:38px;height:38px;background:var(--TB2);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ac-icon svg{width:18px;height:18px;stroke:var(--T);fill:none;stroke-width:1.8}
+.ac-type{font-size:.64rem;letter-spacing:.15em;text-transform:uppercase;color:var(--T);margin-bottom:10px;font-weight:700}
+.art-card h4{font-size:.88rem;font-weight:700;color:var(--dk);margin-bottom:8px;line-height:1.35}
+.art-card p{font-size:.77rem;color:var(--mu);line-height:1.55}
+.ac-link{margin-top:14px;padding-top:12px;border-top:1px solid var(--br);font-size:.71rem;color:var(--T);font-weight:600}
+
+.res-right{display:flex;flex-direction:column;gap:14px}
+/* Support card */
+.supp-card{background:var(--T);color:#fff;padding:32px}
+.sc-title{font-size:1.05rem;font-weight:800;margin-bottom:10px}
+.sc-desc{font-size:.81rem;color:rgba(255,255,255,.8);line-height:1.65;margin-bottom:24px}
+/* Avatar row */
+.sc-avs{display:flex;align-items:center;margin-bottom:6px}
+.sc-av{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;margin-left:-8px;color:#fff}
+.sc-av:first-child{margin-left:0}
+.sc-cnt{font-size:.73rem;color:rgba(255,255,255,.65);margin-bottom:22px}
+.sc-btn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.28);width:100%;padding:13px;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:background .2s}
+.sc-btn:hover{background:rgba(255,255,255,.25)}
+
+.tip-card{border:1px solid var(--br);padding:22px;background:var(--lt)}
+.tip-ico{width:36px;height:36px;background:var(--TB2);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.tip-ico svg{width:18px;height:18px;stroke:var(--T);fill:none;stroke-width:1.8}
+.tip-card h4{font-size:.86rem;font-weight:700;margin-bottom:8px;color:var(--dk)}
+.tip-card p{font-size:.77rem;color:var(--mu);line-height:1.6}
+.tip-card a{color:var(--T);font-size:.77rem;font-weight:600;text-decoration:none;display:block;margin-top:12px;transition:gap .2s}
+
+/* ── DATA ── */
+.data{padding:112px 56px;background:var(--dk2);color:#fff}
+.data .eyebrow{color:rgba(43,196,176,.75)}
+.data h2{font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:900;letter-spacing:-.04em;margin-bottom:18px;line-height:1.02}
+.data h2 em{font-style:italic;color:var(--TL)}
+.data-sub{font-size:.92rem;color:rgba(255,255,255,.48);max-width:560px;line-height:1.8;margin-bottom:68px}
+
+.data-grid{display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:20px}
+
+/* Chart card */
+.chart-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);padding:36px}
+.cc-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px}
+.cc-title{font-size:.92rem;font-weight:600;color:rgba(255,255,255,.9)}
+.cc-sub{font-size:.73rem;color:rgba(255,255,255,.32);margin-top:5px}
+.cc-tags{display:flex;gap:8px}
+.ctag{font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.45);padding:4px 11px;cursor:pointer;transition:all .2s}
+.ctag.on,.ctag:hover{border-color:var(--T);color:var(--TL);background:rgba(26,158,143,.09)}
+
+/* Bar chart */
+.bars{display:flex;align-items:flex-end;gap:14px;height:140px;margin-bottom:8px}
+.bw{flex:1;display:flex;flex-direction:column;align-items:center}
+.bar{width:100%;border-radius:2px 2px 0 0;cursor:pointer;transition:all .3s;position:relative}
+.bar:hover{opacity:.82}
+.b-past{background:rgba(26,158,143,.18)}
+.b-now{background:var(--T)}
+.b-now::after{content:'67.3';position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:var(--T);color:#fff;font-size:.63rem;font-weight:700;padding:3px 8px;white-space:nowrap}
+.b-fut{background:rgba(43,196,176,.28)}
+.b-tgt{background:rgba(43,196,176,.1);border:1px dashed rgba(43,196,176,.38)}
+.b-yr{font-size:.63rem;color:rgba(255,255,255,.3);margin-top:9px;white-space:nowrap}
+
+.chart-legend{display:flex;gap:20px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.05);margin-bottom:14px}
+.leg{display:flex;align-items:center;gap:7px;font-size:.69rem;color:rgba(255,255,255,.42)}
+.leg-sq{width:9px;height:9px;border-radius:1px;flex-shrink:0}
+.cc-foot{display:flex;justify-content:space-between;font-size:.73rem;color:rgba(255,255,255,.28)}
+.cc-foot strong{color:var(--TL)}
+
+/* Big metric card */
+.big-metric{background:var(--T);padding:36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;min-height:300px}
+.bm-ring{position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(255,255,255,.1)}
+.bm-ring2{position:absolute;top:-80px;right:-80px;width:270px;height:270px;border-radius:50%;border:1px solid rgba(255,255,255,.05)}
+.bm-eye{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.68);margin-bottom:20px;position:relative;z-index:1}
+.bm-num{font-size:4.5rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-.06em;position:relative;z-index:1}
+.bm-unit{font-size:1.8rem}
+.bm-desc{font-size:.81rem;color:rgba(255,255,255,.72);line-height:1.65;margin-top:16px;position:relative;z-index:1}
+.bm-link{color:#fff;font-size:.81rem;font-weight:700;text-decoration:none;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;margin-top:20px;position:relative;z-index:1;transition:opacity .2s}
+.bm-link:hover{opacity:.75}
+
+.data-row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+
+/* Alert card */
+.alert-card{background:var(--rust);padding:32px;position:relative;overflow:hidden}
+.alert-card::after{content:'';position:absolute;top:0;right:0;width:35%;height:100%;background:rgba(0,0,0,.12);clip-path:polygon(40% 0,100% 0,100% 100%,0 100%)}
+.al-label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.al-label::before{content:'⚠';font-size:.8rem}
+.al-num{font-size:3.5rem;font-weight:900;color:#fff;line-height:1;letter-spacing:-.05em}
+.al-desc{font-size:.79rem;color:rgba(255,255,255,.78);line-height:1.55;margin-top:10px}
+.al-link{display:inline-flex;align-items:center;gap:5px;margin-top:16px;font-size:.74rem;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}
+.al-link:hover{color:#fff}
+
+/* Regional card */
+.reg-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);padding:32px}
+.reg-card h4{font-size:.88rem;font-weight:600;color:rgba(255,255,255,.88);margin-bottom:26px}
+.rb{margin-bottom:18px}
+.rb-row{display:flex;justify-content:space-between;font-size:.77rem;color:rgba(255,255,255,.52);margin-bottom:8px}
+.rb-row span{color:var(--TL);font-weight:600}
+.rb-track{height:4px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.rb-fill{height:100%;background:linear-gradient(90deg,var(--TD),var(--TL));border-radius:2px}
+
+/* Raw data card */
+.raw-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);padding:32px}
+.raw-eye{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--TL);font-weight:600;margin-bottom:14px}
+.raw-card h4{font-size:.88rem;font-weight:600;margin-bottom:10px}
+.raw-card p{font-size:.77rem;color:rgba(255,255,255,.42);line-height:1.65;margin-bottom:26px}
+.raw-btns{display:flex;flex-direction:column;gap:8px}
+.raw-btn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.6);font-family:inherit;font-size:.79rem;padding:12px 16px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;transition:all .22s}
+.raw-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0}
+.raw-btn:hover{background:rgba(26,158,143,.1);border-color:rgba(26,158,143,.3);color:#fff;transform:translateX(4px)}
+
+/* Research section */
+.papers-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-top:76px;margin-bottom:42px}
+.papers-hd h3{font-size:1.35rem;font-weight:700}
+.papers-hd a{color:var(--TL);font-size:.81rem;font-weight:600;text-decoration:none;transition:letter-spacing .2s}
+.papers-hd a:hover{letter-spacing:.02em}
+.papers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.paper{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:28px;transition:all .3s;cursor:pointer}
+.paper:hover{border-color:rgba(26,158,143,.38);background:rgba(26,158,143,.04);transform:translateY(-3px)}
+.paper-tag{display:inline-block;font-size:.61rem;letter-spacing:.15em;text-transform:uppercase;background:rgba(26,158,143,.1);color:var(--TL);padding:4px 10px;margin-bottom:18px;font-weight:700}
+.paper h4{font-size:.88rem;font-weight:600;color:#fff;line-height:1.45;margin-bottom:10px}
+.paper p{font-size:.76rem;color:rgba(255,255,255,.36);line-height:1.6}
+.paper-ft{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;font-size:.68rem;color:rgba(255,255,255,.26)}
+
+/* Subscribe strip */
+.sub-strip{margin-top:52px;padding:44px 52px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.sub-l h4{font-size:1.2rem;font-weight:800;margin-bottom:10px;letter-spacing:-.02em}
+.sub-l p{font-size:.83rem;color:rgba(255,255,255,.42);line-height:1.75}
+.sub-form{display:flex}
+.sub-input{flex:1;padding:14px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-right:none;color:#fff;font-family:inherit;font-size:.87rem;outline:none;transition:border-color .2s}
+.sub-input::placeholder{color:rgba(255,255,255,.28)}
+.sub-input:focus{border-color:var(--T)}
+.sub-btn{background:var(--T);color:#fff;border:none;padding:14px 28px;font-family:inherit;font-weight:700;font-size:.82rem;cursor:pointer;white-space:nowrap;transition:background .2s}
+.sub-btn:hover{background:var(--TD)}
+
+/* ── PARTNERSHIPS ── */
+.partners{padding:112px 56px;background:var(--lt)}
+
+.partner-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:96px}
+.pi-eye{font-size:.67rem;letter-spacing:.24em;text-transform:uppercase;color:var(--T);margin-bottom:16px;font-weight:600}
+.pi-h{font-size:clamp(2.8rem,5vw,4.2rem);font-weight:900;letter-spacing:-.055em;color:var(--dk);line-height:.92;margin-bottom:26px}
+.pi-h em{font-style:italic;color:var(--T)}
+.pi-p{font-size:.92rem;color:var(--mu);line-height:1.82;margin-bottom:38px;max-width:420px}
+.pi-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-solid{background:var(--T);color:#fff;padding:15px 34px;border:none;font-family:inherit;font-weight:700;font-size:.87rem;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s}
+.btn-solid:hover{background:var(--TD);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--dk);border:1px solid #b8c8c5;padding:15px 30px;font-family:inherit;font-size:.87rem;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{border-color:var(--T);color:var(--T)}
+
+/* Network visual */
+.net-vis{position:relative;height:400px;background:linear-gradient(145deg,#cce8e4 0%,#b0d9d3 50%,#92c8c1 100%);overflow:hidden}
+.nv-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(26,158,143,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(26,158,143,.09) 1px,transparent 1px);background-size:36px 36px}
+.nv-svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.nv-stat1{position:absolute;top:0;left:0;background:var(--T);padding:20px 26px;z-index:3}
+.nvs-n{font-size:2rem;font-weight:900;color:#fff;letter-spacing:-.04em;line-height:1}
+.nvs-l{font-size:.69rem;color:rgba(255,255,255,.72);margin-top:5px}
+.nv-stat2{position:absolute;bottom:0;right:0;background:var(--dk);padding:24px 30px;min-width:180px;z-index:3}
+.nvs2-n{font-size:2.6rem;font-weight:900;color:var(--TL);letter-spacing:-.05em;line-height:1}
+.nvs2-l{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:6px}
+
+/* Partner cards */
+.part-eyebrow{font-size:.67rem;letter-spacing:.24em;text-transform:uppercase;color:var(--T);margin-bottom:12px;font-weight:600}
+.part-sub{font-size:.87rem;color:var(--mu);margin-bottom:38px}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--br);margin-bottom:28px}
+.pcard{background:#fff;padding:34px;transition:all .3s;position:relative;overflow:hidden}
+.pcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--T);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.pcard:hover{background:var(--TB)}
+.pcard:hover::after{transform:scaleX(1)}
+.pcard.hi{background:var(--T)}
+.pcard.hi:hover{background:var(--TD)}
+.pcard.hi::after{background:rgba(255,255,255,.3)}
+
+/* Partner card logo/icon: SVG-based, no emoji */
+.pcard-ico{width:52px;height:52px;margin-bottom:22px;display:flex;align-items:center;justify-content:center;background:var(--TB2);border:1px solid var(--brT)}
+.pcard.hi .pcard-ico{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2)}
+.pcard-ico svg{width:26px;height:26px;fill:none}
+.pcard-eye{font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:var(--T);margin-bottom:10px;font-weight:700}
+.pcard.hi .pcard-eye{color:rgba(255,255,255,.65)}
+.pcard-name{font-size:1rem;font-weight:700;color:var(--dk);margin-bottom:8px}
+.pcard.hi .pcard-name{color:#fff}
+.pcard-desc{font-size:.79rem;color:var(--mu);line-height:1.65}
+.pcard.hi .pcard-desc{color:rgba(255,255,255,.78)}
+.pcard-apply{margin-top:22px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26);padding:12px 18px;font-family:inherit;font-size:.81rem;font-weight:600;cursor:pointer;width:100%;transition:background .2s}
+.pcard-apply:hover{background:rgba(255,255,255,.24)}
+.logo-chips{display:flex;flex-wrap:wrap;gap:0;margin-bottom:80px}
+.chip{padding:9px 20px;background:#fff;border:1px solid var(--br);font-size:.74rem;font-weight:600;color:var(--mu);margin-right:-1px;margin-top:-1px;transition:all .2s;cursor:pointer}
+.chip:hover{color:var(--T);border-color:var(--T);z-index:1}
+
+/* How-to grid */
+.how{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+.how-l h3{font-size:2.4rem;font-weight:900;color:var(--dk);line-height:1.1;margin-bottom:18px;letter-spacing:-.04em}
+.how-l h3 em{font-style:normal;color:var(--amber)}
+.how-l p{font-size:.86rem;color:var(--mu);line-height:1.8;margin-bottom:28px}
+.how-quote{border-left:3px solid var(--T);background:var(--TB);padding:18px 22px;font-style:italic;font-size:.84rem;color:var(--mu);line-height:1.72}
+.how-quote cite{display:block;margin-top:8px;font-style:normal;font-size:.74rem;color:var(--T);font-weight:700}
+.steps{display:flex;flex-direction:column;gap:2px}
+.step{background:#fff;padding:30px 34px;display:grid;grid-template-columns:52px 1fr;gap:22px;align-items:start;border:1px solid transparent;transition:all .3s}
+.step:hover{border-color:var(--T);background:var(--TB);transform:translateX(5px)}
+.step-n{font-size:1.8rem;font-weight:900;color:var(--T);letter-spacing:-.05em;line-height:1}
+.step-t{font-size:.94rem;font-weight:700;color:var(--dk);margin-bottom:8px}
+.step-d{font-size:.81rem;color:var(--mu);line-height:1.65}
+.step-a{font-size:.77rem;color:var(--T);text-decoration:none;display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-weight:700;transition:gap .2s}
+.step-a:hover{gap:9px}
+
+/* ── IMPACT ── */
+.impact{padding:112px 56px;background:#fff}
+.impact-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:60px}
+.icard{display:grid;grid-template-columns:190px 1fr;border:1px solid var(--br);overflow:hidden;transition:all .3s}
+.icard:hover{border-color:var(--T);box-shadow:0 10px 40px rgba(26,158,143,.09)}
+
+/* Impact card panels — illustrated, not emoji */
+.ic-panel{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ic-p1{background:linear-gradient(155deg,#9bccc5 0%,#6fb3ab 40%,#46978e 100%)}
+.ic-p1::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 100px at 50% 40%,rgba(255,255,255,.18) 0%,transparent 60%),linear-gradient(to top,rgba(0,0,0,.22) 0%,transparent 60%)}
+.ic-p2{background:linear-gradient(155deg,#1c2d26 0%,#162320 100%)}
+.ic-p2::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 70px at 50% 45%,rgba(26,158,143,.3) 0%,transparent 65%)}
+.ic-panel svg{position:relative;z-index:1}
+.ic-body{padding:28px}
+.ic-eye{font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--T);margin-bottom:12px;font-weight:700}
+.ic-t{font-size:.93rem;font-weight:700;color:var(--dk);margin-bottom:8px;line-height:1.35}
+.ic-d{font-size:.79rem;color:var(--mu);line-height:1.65;margin-bottom:20px}
+.ic-nums{display:flex;gap:24px}
+.icn-n{font-size:1.9rem;font-weight:900;color:var(--T);letter-spacing:-.04em;line-height:1}
+.icn-l{font-size:.67rem;color:var(--mu);margin-top:5px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ── PROMISE ── */
+.promise{padding:112px 56px;background:var(--dk);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.pr-eye{font-size:.67rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(43,196,176,.72);margin-bottom:18px;font-weight:600}
+.pr-h{font-size:clamp(2rem,3.5vw,2.8rem);font-weight:900;line-height:1.08;margin-bottom:22px;letter-spacing:-.04em}
+.pr-h em{font-style:italic;color:var(--TL)}
+.pr-p{font-size:.9rem;color:rgba(255,255,255,.46);line-height:1.82;margin-bottom:40px}
+.prog{margin-bottom:24px}
+.prog-hd{display:flex;justify-content:space-between;font-size:.77rem;color:rgba(255,255,255,.52);margin-bottom:10px}
+.prog-hd span{color:var(--TL);font-weight:700}
+.prog-trk{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--TD),var(--TL));border-radius:2px;transition:width 1.6s ease}
+
+.pr-right{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(255,255,255,.04)}
+.pr-stat{background:var(--dk2);padding:38px 28px;text-align:center;transition:background .3s}
+.pr-stat:hover{background:var(--dk3)}
+.pr-num{font-size:2.8rem;font-weight:900;color:var(--TL);line-height:1;letter-spacing:-.05em}
+.pr-lbl{font-size:.68rem;color:rgba(255,255,255,.32);letter-spacing:.1em;text-transform:uppercase;margin-top:10px;line-height:1.4}
+
+/* ── CTA ── */
+.cta{padding:140px 56px;background:var(--dk);text-align:center;position:relative;overflow:hidden}
+.cta-bg{position:absolute;inset:0;background:radial-gradient(ellipse 100% 70% at 50% 110%,rgba(26,158,143,.22) 0%,transparent 55%),linear-gradient(180deg,var(--dk) 0%,#091a14 50%,var(--dk) 100%)}
+.cta-80{position:absolute;font-size:82vw;font-weight:900;color:rgba(26,158,143,.028);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;line-height:1;letter-spacing:-.06em;user-select:none}
+.cta-inner{position:relative;z-index:2}
+.cta-eye{font-size:.67rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(43,196,176,.6);margin-bottom:22px;font-weight:600}
+.cta h2{font-size:clamp(3rem,6vw,5.5rem);font-weight:900;color:#fff;letter-spacing:-.055em;margin-bottom:24px;line-height:.93}
+.cta h2 em{font-style:normal;color:var(--TL)}
+.cta p{font-size:1rem;color:rgba(255,255,255,.5);max-width:440px;margin:0 auto 52px;line-height:1.8}
+.cta-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:52px}
+.btn-cta{background:var(--TL);color:var(--dk);padding:18px 46px;border:none;font-family:inherit;font-weight:800;font-size:.9rem;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s;letter-spacing:.02em}
+.btn-cta:hover{background:#fff;transform:translateY(-2px);box-shadow:0 16px 40px rgba(43,196,176,.25)}
+.btn-cta-o{background:transparent;color:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.2);padding:18px 46px;font-family:inherit;font-size:.9rem;cursor:pointer;text-decoration:none;display:inline-block;transition:all .25s}
+.btn-cta-o:hover{border-color:var(--TL);color:var(--TL)}
+.trust-row{display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.trust-i{display:flex;align-items:center;gap:8px;font-size:.77rem;color:rgba(255,255,255,.3)}
+.trust-i svg{width:14px;height:14px;stroke:var(--TL);fill:none;stroke-width:2.5;flex-shrink:0}
+
+/* ── FOOTER ── */
+footer{background:var(--dk);border-top:1px solid rgba(255,255,255,.04);padding:80px 56px 0;display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr 1fr;gap:52px}
+.ft-brand .ft-logo{font-size:1.1rem;font-weight:900;color:#fff;letter-spacing:-.04em;display:block;margin-bottom:16px}
+.ft-logo b{color:var(--TL)}
+.ft-brand p{font-size:.77rem;color:rgba(255,255,255,.32);line-height:1.75;max-width:210px;margin-bottom:26px}
+.ft-social{display:flex;gap:8px}
+.soc{width:34px;height:34px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.36);font-size:.71rem;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none}
+.soc:hover{border-color:var(--T);color:var(--TL)}
+.ft-col h5{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.65);letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px}
+.ft-col a{display:block;font-size:.77rem;color:rgba(255,255,255,.32);text-decoration:none;margin-bottom:12px;transition:color .2s}
+.ft-col a:hover{color:var(--TL)}
+.ft-bot{margin:60px -56px 0;padding:20px 56px;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:rgba(255,255,255,.22)}
+.ft-bot a{color:rgba(255,255,255,.22);text-decoration:none}
+.ft-bot a:hover{color:var(--TL)}
+.ft-links{display:flex;gap:22px}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s ease}
+.reveal.in{opacity:1;transform:none}
+.sr>*{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.sr.in>*:nth-child(1){opacity:1;transform:none;transition-delay:0s}
+.sr.in>*:nth-child(2){opacity:1;transform:none;transition-delay:.08s}
+.sr.in>*:nth-child(3){opacity:1;transform:none;transition-delay:.16s}
+.sr.in>*:nth-child(4){opacity:1;transform:none;transition-delay:.24s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  nav{padding:0 28px}
+  .hero-body{padding:140px 32px 72px}
+  .hs{padding:26px 28px}
+  .what,.pillars,.resources,.data,.partners,.impact,.promise,.cta{padding-left:32px;padding-right:32px}
+  .what,.partner-intro,.promise{grid-template-columns:1fr;gap:52px}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .data-grid{grid-template-columns:1fr}
+  .data-row2{grid-template-columns:1fr 1fr}
+  .res-masthead{grid-template-columns:1fr}
+  .res-body{grid-template-columns:1fr}
+  .art-cards{grid-template-columns:1fr 1fr}
+  .papers{grid-template-columns:1fr 1fr}
+  .sub-strip{grid-template-columns:1fr;gap:28px}
+  .impact-cards{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr;gap:44px}
+  footer{grid-template-columns:1fr 1fr 1fr;padding:52px 28px 0}
+  .ft-bot{margin:40px -28px 0;padding:16px 28px}
+  .hero-topo{width:35%;opacity:.4}
+}
+@media(max-width:700px){
+  .nav-links{display:none}
+  .hero h1{font-size:clamp(3.2rem,13vw,4.8rem)}
+  .hero-strip{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .pgrid{grid-template-columns:1fr}
+  .data-row2{grid-template-columns:1fr}
+  .papers{grid-template-columns:1fr}
+  .art-cards{grid-template-columns:1fr}
+  .pcards{grid-template-columns:1fr}
+  .pr-right{grid-template-columns:1fr 1fr}
+  .icard{grid-template-columns:1fr}
+  .ic-panel{min-height:160px}
+  footer{grid-template-columns:1fr 1fr}
+  .ft-brand{grid-column:1/-1}
+  .net-vis{height:280px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><span class="n80">80</span>&nbsp;Nasalya</a>
+  <ul class="nav-links">
+    <li><a href="#resources" class="active">Resource Hub</a></li>
+    <li><a href="#data">Data &amp; Research</a></li>
+    <li><a href="#partners">Partnerships</a></li>
+    <li><a href="#about">About Us</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Join Initiative</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-atm"></div>
+
+  <!-- Topographic contour art (right side) -->
+  <div class="hero-topo">
+    <svg viewBox="0 0 400 800" fill="none" preserveAspectRatio="xMidYMid slice">
+      <ellipse cx="200" cy="400" rx="350" ry="350" stroke="rgba(26,158,143,.08)" stroke-width="1"/>
+      <ellipse cx="200" cy="400" rx="290" ry="290" stroke="rgba(26,158,143,.1)" stroke-width="1"/>
+      <ellipse cx="200" cy="400" rx="230" ry="230" stroke="rgba(26,158,143,.13)" stroke-width="1"/>
+      <ellipse cx="200" cy="400" rx="170" ry="170" stroke="rgba(26,158,143,.16)" stroke-width="1"/>
+      <ellipse cx="200" cy="400" rx="110" ry="110" stroke="rgba(26,158,143,.2)" stroke-width="1"/>
+      <ellipse cx="200" cy="400" rx="55" ry="55" stroke="rgba(43,196,176,.3)" stroke-width="1"/>
+      <ellipse cx="200" cy="400" rx="20" ry="20" fill="rgba(43,196,176,.12)" stroke="rgba(43,196,176,.4)" stroke-width="1"/>
+      <!-- diagonal scan lines -->
+      <line x1="0" y1="100" x2="400" y2="500" stroke="rgba(26,158,143,.04)" stroke-width="1"/>
+      <line x1="0" y1="200" x2="400" y2="600" stroke="rgba(26,158,143,.04)" stroke-width="1"/>
+      <line x1="0" y1="300" x2="400" y2="700" stroke="rgba(26,158,143,.04)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="hero-80">80</div>
+
+  <div class="hero-badge"><span class="live-dot"></span>Үндэсний Эрүүл Мэндийн Санаачлага</div>
+
+  <div class="hero-body">
+    <h1 class="h-a1">
+      The Goal<br>
+      <span class="line2">is <span class="ghost">80</span></span>
+    </h1>
+    <p class="hero-sub h-a2">Монгол эрчүүд эмэгтэйчүүдээс 10 жилээр богино насалдаг. 80 Nasalya бол эрчүүдийн насны зөрүүг арилгаж, элэнц нарын, эцэг нарын, хөвгүүдийн ирээдүйг хамгаалах хамтын хөдөлгөөн юм.</p>
+    <div class="hero-actions h-a3">
+      <a href="#cta" class="btn-primary">Нэгдэж үйлдэл хий</a>
+      <a href="#data" class="btn-ghost"><span class="circ">→</span>Судалгааг харах</a>
+    </div>
+  </div>
+
+  <div class="hero-strip h-a4">
+    <div class="hs"><div class="hs-n"><b>64</b>.9</div><div class="hs-l">Монгол эрчүүдийн дундаж нас өнөөдөр</div><div class="hs-s">Эрүүл мэндийн яамны тоо</div></div>
+    <div class="hs"><div class="hs-n"><b>9.7</b> жил</div><div class="hs-l">Хүйсийн насны зөрүү эмэгтэйчүүдтэй харьцуулахад</div><div class="hs-s">Тэргүүлэх асуудал</div></div>
+    <div class="hs"><div class="hs-n"><b>2030</b></div><div class="hs-l">Тогтвортой эрүүл мэндийн тэгш байдалд хүрэх зорилт</div><div class="hs-s">Манай зорилго</div></div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="what" id="about">
+  <div class="what-panel reveal">
+    <div class="wp-bg"></div>
+    <div class="wp-hills"></div>
+    <div class="wp-sun"></div>
+    <div class="wp-grid"></div>
+
+    <div class="wp-card wp-c1">
+      <div class="wpc-n">80</div>
+      <div class="wpc-l">Зорилтот нас</div>
+      <div class="wpc-d">↑ +4.2y хандлага</div>
+    </div>
+    <div class="wp-card wp-c2">
+      <div class="wpc-n">12к+</div>
+      <div class="wpc-l">Гишүүн эрчүүд</div>
+      <div class="wpc-d">21 аймагт</div>
+    </div>
+    <div class="wp-card wp-c3">
+      <div class="wpc-n">450+</div>
+      <div class="wpc-l">Эмч нар</div>
+    </div>
+
+    <div class="wp-quote">
+      <div class="wp-q-mark">"</div>
+      <div class="wp-q-text">Урт насалах нь зөвхөн биологийн асуудал биш — энэ бол <strong>соёлын хэм хэмжээний тухай асуудал</strong>.</div>
+    </div>
+  </div>
+
+  <div class="what-body reveal">
+    <div class="eyebrow">80 Nasalya гэж юу вэ</div>
+    <h2>Олон салбарын <em>эрүүл мэндийн</em> санаачлага</h2>
+    <p>80 Nasalya нь Монгол дахь хүйсийн насны зөрүүг арилгахад зориулагдсан — анагаах ухааны инновацийг, амьдралын хэв маягийн өмгөөлөл болон бодлогын шинэчлэлтэй нэгтгэсэн дижитал платформ юм.</p>
+    <div class="feats">
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div class="feat-t">Урьдчилан сэргийлэх</div>
+        <div class="feat-d">Эрт илрүүлэх, өндөр эрсдэлтэй бүлгүүдэд чиглэсэн арга хэмжээ.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="feat-t">Нийгэмлэгийн хүч</div>
+        <div class="feat-d">Олон нийтийн оролцоо, эрүүл мэндийн тэгш байдлыг дэмжсэн хөдөлгөөн.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="feat-t">Өгөгдөлд суурилсан</div>
+        <div class="feat-d">Монголын генийн мэдээллийн санд суурилсан AI урт наслалтын технологи.</div>
+      </div>
+      <div class="feat">
+        <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="feat-t">Сэтгэл зүйн суурь</div>
+        <div class="feat-d">Gottman арга зүй болон CBT-д суурилсан харилцаа, боловсрол.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars">
+  <div class="sec-hd reveal">
+    <div class="eyebrow">Хямрал ба Шийдэл</div>
+    <h2>4 үндсэн <em>тулгуур</em></h2>
+    <p>Эрчүүдийн урт наслалтын системийн саад бэрхшээлийг арилгах дөрвөн чиглэлийн агуулга, хэрэгсэл, нийгэмлэг.</p>
+  </div>
+  <div class="pgrid sr">
+    <div class="pillar">
+      <div class="p-n">01</div>
+      <div class="p-title">Үнэлгээ / Судалгаа</div>
+      <div class="p-items">
+        <div class="p-item"><div class="p-dot"></div>Сэтгэл гутрал Судалгаа</div>
+        <div class="p-item"><div class="p-dot"></div>Харилцааны Судалгаа</div>
+        <div class="p-item"><div class="p-dot"></div>Зорилго / Зорилтын Судалгаа</div>
+        <div class="p-item"><div class="p-dot"></div>Өөрийгөө таних Судалгаа</div>
+        <div class="p-item"><div class="p-dot"></div>Асуулга Судалгаа</div>
+        <div class="p-item"><div class="p-dot"></div>Бэлэг / Урамшуулал</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="p-n">02</div>
+      <div class="p-title">Нийтлэл</div>
+      <div class="p-items">
+        <div class="p-item"><div class="p-dot"></div>Эрүүл мэнд</div>
+        <div class="p-item"><div class="p-dot"></div>Гэр бүлийн харилцаа</div>
+        <div class="p-item"><div class="p-dot"></div>Хүүхэд хүмүүжүүлэх</div>
+        <div class="p-item"><div class="p-dot"></div>Санхүүгийн боловсрол</div>
+        <div class="p-item"><div class="p-dot"></div>Сексийн боловсрол</div>
+        <div class="p-item"><div class="p-dot"></div>Өөрийгөө таних · Ганцаардал</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="p-n">03</div>
+      <div class="p-title">Хэлэлцүүлэг</div>
+      <div class="p-items">
+        <div class="p-item"><div class="p-dot"></div>Дижитал хэлэлцүүлгийн бүлэг</div>
+        <div class="p-item"><div class="p-dot"></div>Хэлэлцүүлгийн хэрэгсэл</div>
+        <div class="p-item"><div class="p-dot"></div>Сурах орон зай</div>
+        <div class="p-item"><div class="p-dot"></div>Хувийн өдрийн тэмдэглэл</div>
+        <div class="p-item"><div class="p-dot"></div>Уншлах номнууд</div>
+        <div class="p-item"><div class="p-dot"></div>Бүлэг / Клуб байгуулах</div>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="p-n">04</div>
+      <div class="p-title">Түүхүүд</div>
+      <div class="p-items">
+        <div class="p-item"><div class="p-dot"></div>Өөрийгөө туслах түүх</div>
+        <div class="p-item"><div class="p-dot"></div>Сэтгэл гутралаас гарах түүх</div>
+        <div class="p-item"><div class="p-dot"></div>Гэр бүлийн харилцаа сайжрах</div>
+        <div class="p-item"><div class="p-dot"></div>Хүүхэдтэй харилцаа сайжрах</div>
+        <div class="p-item"><div class="p-dot"></div>Урам зориг нэмэгдүүлэх</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCE HUB -->
+<section class="resources" id="resources">
+  <div class="res-masthead reveal">
+    <div>
+      <div class="res-eyebrow">Сэтгэл зүйн эрүүл мэнд</div>
+      <h2>Хүчний амьдрах<br><em>архив</em></h2>
+      <p>Монгол эрчүүдийн сэтгэлийн тэсвэр хатуужил, урт наслалтад зориулсан мэдээллийн төв. Өгөгдөлд суурилсан, соёлд тулгуурласан, нийгэмлэгт чиглэсэн.</p>
+      <div class="search-wrap">
+        <input type="text" placeholder="Гарын авлага, видео, эмч хайх...">
+        <button>Хайх →</button>
+      </div>
+    </div>
+    <div class="urg-card">
+      <div class="urg-pill"><span class="urg-pip"></span>Яаралтай</div>
+      <h4>Яаралтай дэмжлэгийн шугам</h4>
+      <p>Нэрээ нууцалсан 24/7 зөвлөгөө. Таныг ойлгох хүнтэй ярилц.</p>
+      <a href="tel:+97611345678" class="urg-tel">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91A16 16 0 0 0 15.09 16.09l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Одоо залга
+      </a>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on">Бүх нөөц</button>
+    <button class="tab">Стресс удирдлага</button>
+    <button class="tab">Нийгэмлэгийн дэмжлэг</button>
+    <button class="tab">Мэргэжлийн зөвлөгөө</button>
+    <button class="tab">Өөрийгөө хөгжүүлэх</button>
+  </div>
+
+  <div class="res-body reveal">
+    <div class="res-left">
+      <div class="feat-art">
+        <div class="fa-bg"></div>
+        <div class="fa-art"></div>
+        <div class="fa-glow"></div>
+        <div class="fa-tag">Заавал унших</div>
+        <h3>Хэмгийн тэнгэр дэх тэнцвэр олох:<br>Уламжлалт мэргэн ухаан ба орчин үеийн сэтгэл зүй</h3>
+        <p>Соёлын өв хэрхэн Монгол нийгэм дэх орчин үеийн сэтгэлийн тэсвэр хатуужилд тулгуур болж чадах тухай.</p>
+        <div class="fa-meta">
+          <span>12 мин унших</span><span class="fa-dot"></span>
+          <span>Гарын авлага</span><span class="fa-dot"></span>
+          <span>Сэтгэл зүй</span>
+        </div>
+      </div>
+      <div class="art-cards">
+        <div class="art-card">
+          <div class="ac-icon"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+          <div class="ac-type">Видео цуврал · 15:00</div>
+          <h4>Биеийн хүч, сэтгэлийн тэсвэр хатуужил</h4>
+          <p>Биеийн дасгал хэрхэн серотонин болон танин мэдэхүйн тодорхой байдалд шууд нөлөөлдөг тухай.</p>
+          <div class="ac-link">Үзэх →</div>
+        </div>
+        <div class="art-card">
+          <div class="ac-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <div class="ac-type">PDF нөөц</div>
+          <h4>Стрессийн аудитын шалгах жагсаалт</h4>
+          <p>Үндсэн стресс үүсгэгчдийг тодорхойлох өөрийн үнэлгээний хэрэгсэл.</p>
+          <div class="ac-link">Татах →</div>
+        </div>
+      </div>
+    </div>
+    <div class="res-right">
+      <div class="supp-card">
+        <div class="sc-title">Дэмжлэгийн бүлгүүд</div>
+        <div class="sc-desc">Амьдралын гол өөрчлөлтүүдийг даван туулахад чиглэсэн долоо хоног бүрийн үе тэнгийн уулзалт.</div>
+        <div class="sc-avs">
+          <div class="sc-av">Б</div><div class="sc-av">Т</div><div class="sc-av">Э</div><div class="sc-av">Д</div><div class="sc-av">+11</div>
+        </div>
+        <div class="sc-cnt">15 гишүүн идэвхтэй нэгдсэн</div>
+        <button class="sc-btn">Бүлгүүдийг судлах →</button>
+      </div>
+      <div class="tip-card">
+        <div class="tip-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h4>Хэрэгтэй зүйлээ олохгүй байна уу?</h4>
+        <p>Хувийн нөөцийн тохиргоо хийх мэргэжилтнүүдтэй холбогдоорой.</p>
+        <a href="#">Холбоо барих →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA & RESEARCH -->
+<section class="data" id="data">
+  <div class="reveal">
+    <div class="eyebrow">Төв өгөгдлийн сан</div>
+    <h2>Монгол дахь <em>Насны Зөрүүг</em><br>тоогоор харуулах.</h2>
+    <p class="data-sub">Монгол эрчүүдийн дундаж насыг 80 жил хүртэл уртасгахад чиглэсэн иж бүрэн өгөгдлийн багц, клиникийн судалгаа, хүн ам зүйн шинжилгээнд хандаарай.</p>
+  </div>
+
+  <div class="data-grid reveal">
+    <div class="chart-card">
+      <div class="cc-hd">
+        <div><div class="cc-title">Амьдрах хугацааны таамаглал (2024–2050)</div><div class="cc-sub">НСХ болон ДЭМБ-ын нэгдсэн өгөгдөл</div></div>
+        <div class="cc-tags"><div class="ctag on">Чиг хандлага</div><div class="ctag">Live</div></div>
+      </div>
+      <div class="bars">
+        <div class="bw"><div class="bar b-past" style="height:52%"></div><div class="b-yr">2024</div></div>
+        <div class="bw"><div class="bar b-past" style="height:58%"></div><div class="b-yr">2028</div></div>
+        <div class="bw"><div class="bar b-now" style="height:67%"></div><div class="b-yr">2032</div></div>
+        <div class="bw"><div class="bar b-fut" style="height:75%"></div><div class="b-yr">2036</div></div>
+        <div class="bw"><div class="bar b-fut" style="height:83%"></div><div class="b-yr">2040</div></div>
+        <div class="bw"><div class="bar b-fut" style="height:90%"></div><div class="b-yr">2045</div></div>
+        <div class="bw"><div class="bar b-tgt" style="height:98%"></div><div class="b-yr">2050</div></div>
+      </div>
+      <div class="chart-legend">
+        <div class="leg"><div class="leg-sq" style="background:rgba(26,158,143,.25)"></div>Өнгөрсөн</div>
+        <div class="leg"><div class="leg-sq" style="background:var(--T)"></div>Одоогийн</div>
+        <div class="leg"><div class="leg-sq" style="background:rgba(43,196,176,.32)"></div>Таамаглал</div>
+        <div class="leg"><div class="leg-sq" style="background:rgba(43,196,176,.12);border:1px dashed rgba(43,196,176,.45)"></div>Зорилт 80</div>
+      </div>
+      <div class="cc-foot"><span>Одоогийн: <strong>67.3 жил</strong></span><span>Зорилт 2050: <strong>80 жил</strong></span></div>
+    </div>
+    <div class="big-metric">
+      <div class="bm-ring"></div><div class="bm-ring2"></div>
+      <div>
+        <div class="bm-eye">Амьдрах хугацааны өсөлт</div>
+        <div class="bm-num">+4.2<span class="bm-unit">y</span></div>
+        <div class="bm-desc">Сүүлийн 36 сарын хугацаанд Улаанбаатарын туршилтын бүсүүдэд тэмдэглэгдсэн дундаж амьдрах хугацааны өсөлт.</div>
+      </div>
+      <a href="#" class="bm-link">Арга зүйг харах <span>→</span></a>
+    </div>
+  </div>
+
+  <div class="data-row2 reveal">
+    <div class="alert-card">
+      <div class="al-label">Яаралтай анхаарал</div>
+      <div class="al-num">12.8%</div>
+      <div class="al-desc">45–60 насны эрчүүд дэх зүрх судасны өвчний тохиолдол. Яаралтай хөндлөнгийн оролцоо шаардлагатай.</div>
+      <a href="#" class="al-link">Судалгааг харах →</a>
+    </div>
+    <div class="reg-card">
+      <h4>Бүс нутгийн зөрүү</h4>
+      <div class="rb"><div class="rb-row">Улаанбаатар <span>72.1 жил</span></div><div class="rb-track"><div class="rb-fill" style="width:83%"></div></div></div>
+      <div class="rb"><div class="rb-row">Хангай бүс <span>68.2 жил</span></div><div class="rb-track"><div class="rb-fill" style="width:72%"></div></div></div>
+      <div class="rb"><div class="rb-row">Говийн бүс <span>64.5 жил</span></div><div class="rb-track"><div class="rb-fill" style="width:60%"></div></div></div>
+    </div>
+    <div class="raw-card">
+      <div class="raw-eye">📊 Raw Data Access</div>
+      <h4>Түүхий өгөгдөлд хандах</h4>
+      <p>Байгууллагын судалгаанд зориулан API-р хандах эсвэл нэрийг нууцалсан өгөгдлийг татаж авахыг хүсэх.</p>
+      <div class="raw-btns">
+        <button class="raw-btn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>API баримт бичиг</button>
+        <button class="raw-btn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>CSV экспорт (2023)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="papers-hd reveal"><div><div class="eyebrow" style="color:rgba(43,196,176,.75)">Байгууллагын судалгаа</div><h3>Нийтлэгдсэн судалгаа</h3></div><a href="#">Бүх архив харах →</a></div>
+  <div class="papers sr">
+    <div class="paper"><div class="paper-tag">Анагаах ухааны сэтгүүл</div><h4>Хээр нутгийн нийгэмлэгүүд дэх уламжлалт хоолны зуршлын бодисын солилцоонд үзүүлэх нөлөө</h4><p>Нүүдэлчин ба хот суурин амьдралын таргалалт, гипертензийн маркеруудыг хянасан 18 сарын судалгаа.</p><div class="paper-ft"><span>2024 оны 3 сар</span><span>4.2 MB</span></div></div>
+    <div class="paper"><div class="paper-tag">Бодлогын товч</div><h4>Улаанбаатарын агаарын чанар ба амьсгалын замын урт наслалт: Геопорталын шинжилгээ</h4><p>PM2.5 түвшинг нийслэлийн 9 дүүргийн дундаж амьдрах хугацаатай хамааруулах судалгаа.</p><div class="paper-ft"><span>2024 оны 1 сар</span><span>2.8 MB</span></div></div>
+    <div class="paper"><div class="paper-tag">Цагаан цаас</div><h4>Эрчүүдийн урт наслалтын сэтгэл зүйн хөдөлгүүрүүд: Нийгэмлэгийн дэмжлэгийн системийн үүрэг</h4><p>60+ настай Монгол эрчүүдэд тохиолдох "Ганцаардлын тахал"-ыг болон түүний физиологийн нөлөөг судлах.</p><div class="paper-ft"><span>2023 оны 12 сар</span><span>5.1 MB</span></div></div>
+  </div>
+
+  <div class="sub-strip reveal">
+    <div class="sub-l"><h4>Шинэ судалгааны мэдээлэл авах</h4><p>Судлаачид болон бодлого боловсруулагчдад зориулсан улирлын мэдэгдэлд бүртгүүлэх.</p></div>
+    <div><div class="sub-form"><input class="sub-input" type="email" placeholder="Судлаачийн имэйл хаяг"><button class="sub-btn">Бүртгүүлэх</button></div></div>
+  </div>
+</section>
+
+<!-- PARTNERSHIPS -->
+<section class="partners" id="partners">
+  <div class="partner-intro">
+    <div class="reveal">
+      <div class="pi-eye">Хамтын нийгэм экосистем</div>
+      <h2 class="pi-h">Урт наслалтыг<br><em>хамтдаа</em><br>бүтээх.</h2>
+      <p class="pi-p">80 Nasalya бол зүгээр нэг санаачлага биш — Монгол эрүүл мэндийн цэцэглэлтийн хуваалцсан дэд бүтэц юм. Бид оролцогч талуудыг өгөгдөл, нөөц, нийгэмлэгийн үйл ажиллагааг нэгтгэхийг урьж байна.</p>
+      <div class="pi-btns">
+        <a href="#cta" class="btn-solid">Бидэнтэй хамтрах →</a>
+        <a href="#" class="btn-outline">Төлөвлөгөөг харах</a>
+      </div>
+    </div>
+
+    <div class="net-vis reveal">
+      <div class="nv-grid"></div>
+      <svg class="nv-svg" viewBox="0 0 440 400" fill="none">
+        <!-- Connection lines -->
+        <line x1="220" y1="200" x2="130" y2="120" stroke="rgba(26,158,143,.35)" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="220" y1="200" x2="105" y2="265" stroke="rgba(26,158,143,.3)" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="220" y1="200" x2="295" y2="100" stroke="rgba(26,158,143,.35)" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="220" y1="200" x2="320" y2="275" stroke="rgba(26,158,143,.28)" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="220" y1="200" x2="355" y2="180" stroke="rgba(26,158,143,.22)" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="130" y1="120" x2="88" y2="80" stroke="rgba(26,158,143,.15)" stroke-width="1"/>
+        <line x1="295" y1="100" x2="345" y2="60" stroke="rgba(26,158,143,.15)" stroke-width="1"/>
+        <line x1="105" y1="265" x2="68" y2="310" stroke="rgba(26,158,143,.12)" stroke-width="1"/>
+        <!-- Satellite nodes -->
+        <circle cx="130" cy="120" r="9" fill="#2bc4b0" opacity=".82"/>
+        <circle cx="105" cy="265" r="7" fill="#2bc4b0" opacity=".72"/>
+        <circle cx="295" cy="100" r="11" fill="#1a9e8f" opacity=".88"/>
+        <circle cx="320" cy="275" r="8" fill="#2bc4b0" opacity=".68"/>
+        <circle cx="355" cy="180" r="6" fill="#2bc4b0" opacity=".55"/>
+        <circle cx="88" cy="80" r="5" fill="rgba(43,196,176,.5)"/>
+        <circle cx="345" cy="60" r="4" fill="rgba(43,196,176,.45)"/>
+        <circle cx="68" cy="310" r="4" fill="rgba(43,196,176,.4)"/>
+        <!-- Center hub -->
+        <circle cx="220" cy="200" r="30" fill="rgba(26,158,143,.12)" stroke="#1a9e8f" stroke-width="1" stroke-opacity=".4"/>
+        <circle cx="220" cy="200" r="18" fill="rgba(26,158,143,.25)" stroke="#1a9e8f" stroke-width="1.5" stroke-opacity=".7"/>
+        <circle cx="220" cy="200" r="10" fill="#1a9e8f"/>
+        <text x="220" y="204" text-anchor="middle" dominant-baseline="middle" fill="white" font-size="9" font-weight="800" font-family="TT Fors,sans-serif">80</text>
+      </svg>
+      <div class="nv-stat1"><div class="nvs-n">40+</div><div class="nvs-l">Хамтрагч байгуулла</div></div>
+      <div class="nv-stat2"><div class="nvs2-n">12к+</div><div class="nvs2-l">Идэвхтэй гишүүд</div></div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="part-eyebrow">Одоогийн хамтрагч байгууллагууд</div>
+    <div class="part-sub">Монгол эрчүүдийн 80 жилийн эрүүл амьдралын хөдөлгөөнийг санхүүжүүлж буй байгууллагууд.</div>
+    <div class="pcards">
+      <div class="pcard">
+        <div class="pcard-ico">
+          <svg viewBox="0 0 26 26" stroke="var(--T)" stroke-width="1.6">
+            <rect x="3" y="10" width="20" height="13" rx="1"/><polyline points="1 10 13 2 25 10"/><line x1="10" y1="23" x2="10" y2="15"/><line x1="16" y1="23" x2="16" y2="15"/>
+          </svg>
+        </div>
+        <div class="pcard-eye">Нийтийн салбарын хамтрагч</div>
+        <div class="pcard-name">Эрүүл Мэндийн Яам</div>
+        <div class="pcard-desc">Бодлогын нөлөөлөл болон үндэсний өгөгдөлд хандах эрхийг хамтран удирдах.</div>
+      </div>
+      <div class="pcard">
+        <div class="pcard-ico">
+          <svg viewBox="0 0 26 26" stroke="var(--T)" stroke-width="1.6">
+            <circle cx="13" cy="8" r="5"/><path d="M6 22c0-3.866 3.134-7 7-7s7 3.134 7 7"/><line x1="19" y1="5" x2="23" y2="3"/><line x1="20" y1="9" x2="24" y2="10"/><line x1="18" y1="13" x2="22" y2="15"/>
+          </svg>
+        </div>
+        <div class="pcard-eye">Судалгааны хамтрагч</div>
+        <div class="pcard-name">BioCan Mongolia</div>
+        <div class="pcard-desc">Монголын генийн дата цуглуулах, шинжлэх, судалгааны мэдээллийн сан бий болгох.</div>
+      </div>
+      <div class="pcard hi">
+        <div class="pcard-ico">
+          <svg viewBox="0 0 26 26" stroke="white" stroke-width="1.6">
+            <circle cx="13" cy="13" r="10"/><polyline points="8 13 13 18 18 8"/>
+          </svg>
+        </div>
+        <div class="pcard-eye">40+ байгууллага нэгдсэн</div>
+        <div class="pcard-name">Хамтарсан эрүүл мэндийн өгөгдлийн санд нэвтрэх</div>
+        <div class="pcard-desc">Хамтын хэрэгслийн санд нэвтрэх боломж авна уу.</div>
+        <button class="pcard-apply">Хамтрагч болж өргөдлөө өгөх</button>
+      </div>
+    </div>
+    <div class="logo-chips">
+      <div class="chip">UB Tech</div><div class="chip">Steppe Fund</div><div class="chip">Gobi Health</div><div class="chip">MN Claims</div><div class="chip">Nomad Bio</div><div class="chip">+ 35 байгууллага</div>
+    </div>
+  </div>
+
+  <div class="how reveal">
+    <div class="how-l">
+      <h3>Хэрхэн <em>оролцох</em> вэ</h3>
+      <p>Та хувь хүн, стартап эсвэл корпораци ч байсан — урт наслалтын санаачлагад оролцох тодорхой зам байдаг.</p>
+      <div class="how-quote">
+        "Нийгэмлэгийн үйл ажиллагаа нь клиникийн амжилтын хурдасгуур юм."
+        <cite>— Бат-Эрдэнэ, Нийгэмлэгийн ахлагч</cite>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><div><div class="step-t">Нийгэмлэгийн өмгөөлөл</div><div class="step-d">Орон нутгийн эрүүл мэндийн бүлгийг удирдах. Манай стандарт протокол ашиглан алхах, хоолны болон шалгалтын жагсаалтуудыг зохион байгуулах.</div><a href="#" class="step-a">Нийгэмлэгийн хэрэглүүр татах →</a></div></div>
+      <div class="step"><div class="step-n">02</div><div><div class="step-t">Өгөгдлийн оролцоо</div><div class="step-d">Манай Монгол-тусгай урт наслалтын загварыг баяжуулахын тулд байгууллагынхаа эсвэл хувийн эрүүл мэндийн нэрийг нууцалсан мэдлэлийг хуваалцаарай.</div><a href="#" class="step-a">Өгөгдлийн API-г судлах →</a></div></div>
+      <div class="step"><div class="step-n">03</div><div><div class="step-t">Байгууллагын санхүүжилт</div><div class="step-d">Тодорхой судалгааны чиглэл эсвэл хөдөө орон нутагт өргөтгөхийг ивээн тэтгэх. Бүс нутгийн төвүүдийн нэрлэх эрх авах.</div><a href="#" class="step-a">Хамтын ажиллагааны танилцуулга авах →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact">
+  <div class="sec-hd reveal">
+    <div class="eyebrow">Манай нөлөө</div>
+    <h2>Тоо цифрээс цааш —<br><em>гэр бүлүүдийг нэгтгэж байна</em></h2>
+    <p>Сүүлийн 18 сарын амжилтынхаа баганууд эдгээр юм.</p>
+  </div>
+  <div class="impact-cards sr">
+    <div class="icard">
+      <div class="ic-panel ic-p1">
+        <svg width="82" height="82" viewBox="0 0 82 82" fill="none">
+          <circle cx="41" cy="28" r="14" stroke="white" stroke-width="2" opacity=".85"/>
+          <path d="M14 70c0-14.912 12.088-27 27-27s27 12.088 27 27" stroke="white" stroke-width="2" opacity=".85"/>
+          <path d="M30 57l7 7 16-16" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="ic-body">
+        <div class="ic-eye">Нийгэмлэгийн багана · "Өвгөдийн мэргэн ухаан"</div>
+        <div class="ic-t">Өвгөд ахмадуудыг залуу үетэнд уламжлалт хоол тэжээл, сэтгэлийн тэсвэр хатуужил дамжуулахад дэмжих.</div>
+        <div class="ic-d">Хөдөөгийн өвгөдийн мэргэн ухааныг орчин үеийн эрүүл мэндийн шинжлэх ухаантай харьцуулж судлах.</div>
+        <div class="ic-nums">
+          <div><div class="icn-n">450+</div><div class="icn-l">Ментор</div></div>
+          <div><div class="icn-n">21</div><div class="icn-l">Аймаг</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="icard">
+      <div class="ic-panel ic-p2">
+        <svg width="82" height="82" viewBox="0 0 82 82" fill="none">
+          <rect x="14" y="20" width="54" height="38" rx="3" stroke="#2bc4b0" stroke-width="1.8" opacity=".75"/>
+          <path d="M22 46l12-14 9 9 7-10 12 15" stroke="#2bc4b0" stroke-width="1.8" opacity=".75" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="41" cy="39" r="5" fill="#2bc4b0" opacity=".35"/>
+          <path d="M34 64h14" stroke="#2bc4b0" stroke-width="1.8" opacity=".45" stroke-linecap="round"/>
+          <circle cx="57" cy="26" r="3" fill="#2bc4b0" opacity=".6"/>
+        </svg>
+      </div>
+      <div class="ic-body">
+        <div class="ic-eye">Технологийн багана · Нарийн Урт Наслалтын Технологи</div>
+        <div class="ic-t">Зүрх судасны өвчний эрсдэлийг шинж тэмдэг гарахаас 5 жилийн өмнө таамаглах AI-д суурилсан оношлогооны хэрэгсэл.</div>
+        <div class="ic-d">Төв Азийн генийн өгөгдлийн санд тусгайлан сургагдсан.</div>
+        <div class="ic-nums">
+          <div><div class="icn-n">88%</div><div class="icn-l">Эрт илрүүлэлт</div></div>
+          <div><div class="icn-n">3.4M</div><div class="icn-l">Өгөгдлийн цэг</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise">
+  <div class="reveal">
+    <div class="pr-eye">80 Nasalya-гийн амлалт</div>
+    <h2 class="pr-h">Манай санаачлага <em>50 гаруй</em> өгөгдлийн цэгийг хянадаг.</h2>
+    <p class="pr-p">Сэтгэл зүйн эрүүл мэнд бол 80 жилийн амжилтанд хүрэх хамгийн том урьдчилан таамаглагч юм.</p>
+    <div class="prog"><div class="prog-hd">Нийгэмлэгийн Тэсвэр Хатуужлын Индекс <span>72%</span></div><div class="prog-trk"><div class="prog-fill" style="width:72%"></div></div></div>
+    <div class="prog"><div class="prog-hd">Нөөцийн Хүртээмж <span>88%</span></div><div class="prog-trk"><div class="prog-fill" style="width:88%"></div></div></div>
+    <div class="prog"><div class="prog-hd">Хамтрагч байгууллагын өсөлт <span>94%</span></div><div class="prog-trk"><div class="prog-fill" style="width:94%"></div></div></div>
+  </div>
+  <div class="pr-right reveal">
+    <div class="pr-stat"><div class="pr-num">12к+</div><div class="pr-lbl">Идэвхтэй хэрэглэгч</div></div>
+    <div class="pr-stat"><div class="pr-num">450+</div><div class="pr-lbl">Баталгаажсан эмч нар</div></div>
+    <div class="pr-stat"><div class="pr-num">98%</div><div class="pr-lbl">Нууцлалын хувь</div></div>
+    <div class="pr-stat"><div class="pr-num">24/7</div><div class="pr-lbl">Ажиллах хугацаа</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-80">80</div>
+  <div class="cta-inner reveal">
+    <div class="cta-eye">Хамтдаа · Together</div>
+    <h2>Манай өвийг<br>хамгаалахад <em>бэлэн</em> үү?</h2>
+    <p>Монгол эрчүүдийн эрүүл мэнд, урт наслалтыг дэмжих манай удирдагчид, эрдэмтэд болон нийгэм бүтээгчдийн консорциумд нэгдэнэ үү.</p>
+    <div class="cta-btns">
+      <a href="mailto:info@80nasalya.com" class="btn-cta">Санаачлагад нэгдэх</a>
+      <a href="https://www.80nasalya.com" target="_blank" class="btn-cta-o">Вэбсайт үзэх →</a>
+    </div>
+    <div class="trust-row">
+      <div class="trust-i"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Нэрээ нууцалсан мэдээлэл</div>
+      <div class="trust-i"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Олон нийтийн санаачлага</div>
+      <div class="trust-i"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Шинжлэх ухааны нотолгоотой</div>
+      <div class="trust-i"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Монголын эрдэмтдийн бүтээл</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-brand">
+    <span class="ft-logo">80 <b>Nasalya</b></span>
+    <p>Монгол эрчүүдийг өгөгдөл, нийгэмлэгийн өмгөөлөл болон мэргэжлийн удирдамжаар дамжуулан хүчирхэгжүүлэх.</p>
+    <div class="ft-social">
+      <a href="#" class="soc">FB</a><a href="#" class="soc">IG</a><a href="#" class="soc">YT</a><a href="#" class="soc">in</a>
+    </div>
+  </div>
+  <div class="ft-col"><h5>Санаачлага</h5><a href="#">Бидний тухай</a><a href="#">Нөөцийн Төв</a><a href="#">Өгөгдөл ба Судалгаа</a><a href="#">Хамтын ажиллагаа</a><a href="#">Ажлын байр</a></div>
+  <div class="ft-col"><h5>Нөөцүүд</h5><a href="#">Дэмжлэгийн Төв</a><a href="#">Видео гарын авлага</a><a href="#">Зөвлөгөөний лавлах</a><a href="#">Судалгааны архив</a></div>
+  <div class="ft-col"><h5>Хууль эрхзүй</h5><a href="#">Нууцлалын бодлого</a><a href="#">Байгууллагын хамтрагч</a><a href="#">Хэвлэлийн мэдэгдэл</a><a href="#">Холбоо барих</a></div>
+  <div class="ft-col"><h5>Холбоо барих</h5><a href="mailto:info@80nasalya.com">info@80nasalya.com</a><a href="tel:+97699100981">+976 9910 0981</a><a href="#">Ochir Center 501</a><a href="#">Улаанбаатар, Монгол</a></div>
+  <div class="ft-bot">
+    <span>© 2024 80 Nasalya Initiative. Монгол эрчүүдийн урт наслалтыг дэмжиж байна.</span>
+    <div class="ft-links"><a href="#">Нууцлал</a><a href="#">Нөхцөл</a><span>www.80nasalya.com</span></div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const io = new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.06});
+document.querySelectorAll('.reveal,.sr').forEach(el=>io.observe(el));
+
+// Nav scroll shadow
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>10),{passive:true});
+
+// Active nav link
+const secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  let c='';secs.forEach(s=>{if(scrollY>=s.offsetTop-80)c=s.id});
+  document.querySelectorAll('.nav-links a').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+c)});
+},{passive:true});
+
+// Filter tabs
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on')}));
+document.querySelectorAll('.ctag').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.ctag').forEach(x=>x.classList.remove('on'));t.classList.add('on')}));
+
+// Animated progress bars
+const po=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){const w=e.target.style.width;e.target.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{e.target.style.width=w}));po.unobserve(e.target)}})},{threshold:.5});
+document.querySelectorAll('.prog-fill').forEach(p=>po.observe(p));
+</script>
+</body>
+</html>
